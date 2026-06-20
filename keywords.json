@@ -1,0 +1,36 @@
+{
+  "javascript": [
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "https://javascript.info"
+  ],
+  "nodejs": [
+    "https://nodejs.org/en",
+    "https://expressjs.com"
+  ],
+  "html": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "https://html.spec.whatwg.org"
+  ],
+  "e621": [
+    "https://e621.net"
+  ],
+    "web": [
+    "https://www.w3.org",
+    "https://developer.mozilla.org"
+  ],
+
+  "programming": [
+    "https://stackoverflow.com",
+    "https://www.freecodecamp.org"
+  ],
+
+  "education": [
+    "https://www.khanacademy.org",
+    "https://www.coursera.org"
+  ],
+
+  "news": [
+    "https://www.bbc.com",
+    "https://www.reuters.com"
+  ]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+<body>
+
+  <h1 id="centre">Скачиватель контента</h1>
+
+  <section>
+    <h2>Поиск</h2>
+
+    <input
+      id="keywordInput"
+      type="text"
+      placeholder="введите ключевые слова"
+    >
+
+    <button id="searchBtn">
+      Найти
+    </button>
+  </section>
+
+  <section>
+    <h2>Ссылки</h2>
+
+    <div id="urlList"></div>
+  </section>
+
+  <section>
+    <h2>Прогресс</h2>
+
+    <progress
+      id="progressBar"
+      value="0"
+      max="100">
+    </progress>
+
+    <div id="progressText">
+      0%
+    </div>
+  </section>
+
+  <section>
+    <h2>Сохраненный контент</h2>
+
+    <div id="savedList"></div>
+  </section>
+
+  <section>
+    <h2>Окно просмотра</h2>
+
+    <pre id="viewer"></pre>
+  </section>
+
+  <section>
+    <div id="errorBox"></div>
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
