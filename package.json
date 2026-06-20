@@ -1,13 +1,13 @@
 {
-  "name": "content-downloader",
-  "version": "1.0.0",
-  "description": "Content downloader with WebSocket progress tracking",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^5.1.0",
-    "ws": "^8.18.3"
-  }
+	"name": "content-downloader",
+	"version": "1.0.0",
+	"description": "Content downloader with WebSocket progress tracking",
+	"main": "server.js",
+	"scripts": {
+		"start": "node server.js"
+	},
+	"dependencies": {
+		"express": "^5.1.0",
+		"ws": "^8.18.3"
+	}
 }

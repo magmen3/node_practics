@@ -1,36 +1,253 @@
 {
-  "javascript": [
-    "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    "https://javascript.info"
-  ],
-  "nodejs": [
-    "https://nodejs.org/en",
-    "https://expressjs.com"
-  ],
-  "html": [
-    "https://developer.mozilla.org/en-US/docs/Web/HTML",
-    "https://html.spec.whatwg.org"
-  ],
-  "e621": [
-    "https://e621.net"
-  ],
-    "web": [
-    "https://www.w3.org",
-    "https://developer.mozilla.org"
-  ],
-
-  "programming": [
-    "https://stackoverflow.com",
-    "https://www.freecodecamp.org"
-  ],
-
-  "education": [
-    "https://www.khanacademy.org",
-    "https://www.coursera.org"
-  ],
-
-  "news": [
-    "https://www.bbc.com",
-    "https://www.reuters.com"
-  ]
+	"javascript": [
+		"https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+		"https://javascript.info"
+	],
+	"nodejs": [
+		"https://nodejs.org/en",
+		"https://expressjs.com"
+	],
+	"html": [
+		"https://developer.mozilla.org/en-US/docs/Web/HTML",
+		"https://html.spec.whatwg.org"
+	],
+	"web": [
+		"https://www.w3.org",
+		"https://developer.mozilla.org"
+	],
+	"programming": [
+		"https://stackoverflow.com",
+		"https://www.freecodecamp.org"
+	],
+	"education": [
+		"https://www.khanacademy.org",
+		"https://www.coursera.org"
+	],
+	"news": [
+		"https://www.bbc.com",
+		"https://www.reuters.com"
+	],
+	"gmodwiki": [
+		"https://wiki.facepunch.com/gmod"
+	],
+	"data": [
+		"https://www.openweathermap.org",
+		"https://api.github.com",
+		"https://jsonplaceholder.typicode.com",
+		"https://pokeapi.co",
+		"https://api.coindesk.com"
+	],
+	"social": [
+		"https://developer.twitter.com",
+		"https://www.instagram.com/developer",
+		"https://developers.facebook.com"
+	],
+	"maps": [
+		"https://maps.google.com",
+		"https://www.openstreetmap.org",
+		"https://mapbox.com"
+	],
+	"video": [
+		"https://www.youtube.com",
+		"https://developers.google.com/youtube"
+	],
+	"music": [
+		"https://developer.spotify.com",
+		"https://www.last.fm/api"
+	],
+	"ecommerce": [
+		"https://www.amazon.com",
+		"https://www.ebay.com",
+		"https://www.aliexpress.com"
+	],
+	"crypto": [
+		"https://www.coinmarketcap.com",
+		"https://www.coingecko.com",
+		"https://www.kraken.com"
+	],
+	"utilities": [
+		"https://ipapi.co",
+		"https://api.agify.io",
+		"https://api.genderize.io",
+		"https://api.nationalize.io",
+		"https://api.zippopotam.us"
+	],
+	"weather": [
+		"https://openweathermap.org/api",
+		"https://www.weatherapi.com",
+		"https://weather.gov",
+		"https://www.weatherbit.io"
+	],
+	"images": [
+		"https://unsplash.com/napi",
+		"https://www.pexels.com/api",
+		"https://pixabay.com/api",
+		"https://www.flickr.com/services/api",
+		"https://www.imgix.com"
+	],
+	"translation": [
+		"https://cloud.google.com/translate/docs",
+		"https://www.microsoft.com/en-us/translator/business/translator-api",
+		"https://rapidapi.com/privatix-databox/api/translation",
+		"https://mymemory.translated.net"
+	],
+	"nlp": [
+		"https://cloud.google.com/natural-language",
+		"https://www.ibm.com/cloud/watson-natural-language-understanding",
+		"https://huggingface.co",
+		"https://openai.com/api"
+	],
+	"ai": [
+		"https://openai.com/api",
+		"https://www.anthropic.com",
+		"https://www.cohere.ai/api",
+		"https://replicate.com"
+	],
+	"databases": [
+		"https://www.mongodb.com/docs/atlas/",
+		"https://www.postgresql.org",
+		"https://www.mysql.com",
+		"https://firebase.google.com",
+		"https://www.supabase.io"
+	],
+	"hosting": [
+		"https://www.heroku.com",
+		"https://vercel.com",
+		"https://netlify.com",
+		"https://aws.amazon.com",
+		"https://cloud.google.com",
+		"https://azure.microsoft.com",
+		"https://www.digitalocean.com"
+	],
+	"payment": [
+		"https://stripe.com/docs/api",
+		"https://www.paypal.com/developer",
+		"https://developer.square.com",
+		"https://www.2checkout.com"
+	],
+	"seo": [
+		"https://search.google.com/search-console",
+		"https://moz.com/api",
+		"https://www.semrush.com/api"
+	],
+	"analytics": [
+		"https://developers.google.com/analytics/devguides/collection/analyticsjs",
+		"https://segment.com",
+		"https://mixpanel.com/help/reference/overview"
+	],
+	"security": [
+		"https://auth0.com",
+		"https://www.okta.com",
+		"https://www.cloudflare.com"
+	],
+	"documentation": [
+		"https://swagger.io",
+		"https://www.postman.com",
+		"https://stoplight.io"
+	],
+	"testing": [
+		"https://www.cypress.io",
+		"https://www.selenium.dev",
+		"https://jestjs.io",
+		"https://mochajs.org"
+	],
+	"devops": [
+		"https://www.docker.com",
+		"https://kubernetes.io",
+		"https://www.jenkins.io",
+		"https://circleci.com"
+	],
+	"games": [
+		"https://pokeapi.co",
+		"https://api.jikan.moe",
+		"https://rawg.io/api",
+		"https://www.igdb.com/api"
+	],
+	"sports": [
+		"https://www.sports-reference.com",
+		"https://rapidapi.com/api-sports",
+		"https://www.espn.com/apis"
+	],
+	"books": [
+		"https://www.googleapis.com/books/v1",
+		"https://openlibrary.org/api",
+		"https://gutendex.com/books"
+	],
+	"movies": [
+		"https://www.omdbapi.com",
+		"https://www.themoviedb.org/settings/api",
+		"https://www.tvmaze.com/api"
+	],
+	"quotes": [
+		"https://api.quotable.io",
+		"https://quotes.rest",
+		"https://zenquotes.io"
+	],
+	"jokes": [
+		"https://official-joke-api.appspot.com",
+		"https://v2.jokeapi.dev"
+	],
+	"random": [
+		"https://api.adviceslip.com",
+		"https://api.api-ninjas.com",
+		"https://random-user-api.herokuapp.com"
+	],
+	"memes": [
+		"https://api.imgflip.com",
+		"https://meme-api.herokuapp.com"
+	],
+	"anime": [
+		"https://api.jikan.moe",
+		"https://api.trace.moe"
+	],
+	"fonts": [
+		"https://www.googleapis.com/webfonts/v1",
+		"https://www.fontface.ninja"
+	],
+	"color": [
+		"https://www.colormind.io/api",
+		"https://api.color.pizza"
+	],
+	"qr_codes": [
+		"https://api.qrserver.com",
+		"https://qr-server.com"
+	],
+	"shortener": [
+		"https://bit.ly/api",
+		"https://tinyurl.com/api"
+	],
+	"email": [
+		"https://www.sendgrid.com/docs/for-developers/sending-email",
+		"https://mailgun.com/docs",
+		"https://www.mailchimp.com/developer"
+	],
+	"sms": [
+		"https://www.twilio.com/docs",
+		"https://www.vonage.com/communications-apis"
+	],
+	"vpn_proxy": [
+		"https://www.torproject.org/develop/torbrowser-manual"
+	],
+	"cron": [
+		"https://cron-job.org"
+	],
+	"monitoring": [
+		"https://grafana.com",
+		"https://prometheus.io",
+		"https://www.datadog.com"
+	],
+	"logs": [
+		"https://www.elastic.co/what-is/elasticsearch",
+		"https://www.splunk.com"
+	],
+	"cdn": [
+		"https://www.cloudflare.com",
+		"https://www.fastly.com",
+		"https://www.akamai.com"
+	],
+	"file_storage": [
+		"https://aws.amazon.com/s3",
+		"https://firebase.google.com/docs/storage",
+		"https://www.digitalocean.com/products/spaces"
+	]
 }

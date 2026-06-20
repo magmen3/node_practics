@@ -1,73 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-  
 
-  <link
-    rel="stylesheet"
-    href="style.css"
-  >
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+	<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <h1 id="centre">Скачиватель контента</h1>
+	<h1 id="centre">Скачиватель контента</h1>
 
-  <section>
-    <h2>Поиск</h2>
+	<section>
+		<div id="errorBox"></div>
+	</section>
 
-    <input
-      id="keywordInput"
-      type="text"
-      placeholder="введите ключевые слова"
-    >
+	<section>
+		<h2>Поиск</h2>
 
-    <button id="searchBtn">
-      Найти
-    </button>
-  </section>
+		<input id="keywordInput" type="text" placeholder="введите ключевые слова">
 
-  <section>
-    <h2>Ссылки</h2>
+		<button id="searchBtn">
+			Найти
+		</button>
+	</section>
 
-    <div id="urlList"></div>
-  </section>
+	<section>
+		<h2>Ссылки</h2>
 
-  <section>
-    <h2>Прогресс</h2>
+		<div id="urlList"></div>
+	</section>
 
-    <progress
-      id="progressBar"
-      value="0"
-      max="100">
-    </progress>
+	<section>
+		<h2>Прогресс</h2>
 
-    <div id="progressText">
-      0%
-    </div>
-  </section>
+		<progress id="progressBar" value="0" max="100">
+		</progress>
 
-  <section>
-    <h2>Сохраненный контент</h2>
+		<div id="progressText">
+			0%
+		</div>
+	</section>
 
-    <div id="savedList"></div>
-  </section>
+	<section>
+		<h2>Сохраненный контент</h2>
 
-  <section>
-    <h2>Окно просмотра</h2>
+		<div id="savedList"></div>
+	</section>
 
-    <pre id="viewer"></pre>
-  </section>
+	<section>
+		<h2>Окно просмотра</h2>
 
-  <section>
-    <div id="errorBox"></div>
-  </section>
+		<pre id="viewer"></pre>
+	</section>
 
-  <script src="script.js"></script>
+	<script src="script.js"></script>
 
 </body>
+
 </html>

@@ -6,390 +6,393 @@ let isDownloading = false;
 
 
 const keywordInput =
-  document.getElementById("keywordInput");
+	document.getElementById("keywordInput");
 
 const searchBtn =
-  document.getElementById("searchBtn");
+	document.getElementById("searchBtn");
 
 const urlList =
-  document.getElementById("urlList");
+	document.getElementById("urlList");
 
 const progressBar =
-  document.getElementById("progressBar");
+	document.getElementById("progressBar");
 
 const progressText =
-  document.getElementById("progressText");
+	document.getElementById("progressText");
 
 const savedList =
-  document.getElementById("savedList");
+	document.getElementById("savedList");
 
 const viewer =
-  document.getElementById("viewer");
+	document.getElementById("viewer");
 
 const errorBox =
-  document.getElementById("errorBox");
+	document.getElementById("errorBox");
 
 const protocol =
-  location.protocol === "https:"
-    ? "wss:"
-    : "ws:";
+	location.protocol === "https:"
+		? "wss:"
+		: "ws:";
 
 const ws =
-  new WebSocket(
-    `${protocol}//${location.host}`
-  );
+	new WebSocket(
+		`${protocol}//${location.host}`
+	);
 
 
 ws.onmessage = (event) => {
 
-  const data =
-    JSON.parse(event.data);
+	const data =
+		JSON.parse(event.data);
 
-  switch (data.type) {
+	switch (data.type) {
 
-    case "connected":
-      clientId =
-        data.clientId;
-      break;
+		case "connected":
+			clientId =
+				data.clientId;
+			break;
 
-    case "progress":
-      updateProgress(data);
-      break;
+		case "progress":
+			updateProgress(data);
+			break;
 
-    case "complete":
-      progressBar.value = 100;
-      progressText.textContent =
-        "100%";
-      break;
+		case "complete":
+			progressBar.value = 100;
+			progressText.textContent =
+				"100%";
+			break;
 
-    case "error":
-      showError(data.message);
-      break;
-  }
+		case "error":
+			showError(data.message);
+			break;
+	}
 };
 
 searchBtn.addEventListener(
-  "click",
-  searchUrls
+	"click",
+	searchUrls
 );
 
 async function searchUrls() {
 
-  clearError();
+	clearError();
 
-  const keyword =
-    keywordInput.value.trim();
+	const keyword =
+		keywordInput.value.trim();
 
-  if (!keyword) {
-    return showError(
-      "Enter keyword"
-    );
-  }
+	if (!keyword) {
+		return showError(
+			"Enter keyword"
+		);
+	}
 
-  try {
+	try {
 
-    const response =
-      await fetch(
-        `/api/urls?keyword=${encodeURIComponent(keyword)}`
-      );
+		const response =
+			await fetch(
+				`/api/urls?keyword=${encodeURIComponent(keyword)}`
+			);
 
-    const data =
-      await response.json();
+		const data =
+			await response.json();
 
-    if (!response.ok) {
-      throw new Error(
-        data.error
-      );
-    }
+		if (!response.ok) {
+			throw new Error(
+				data.error
+			);
+		}
 
-    renderUrls(data);
+		renderUrls(data);
 
-  } catch (error) {
+	} catch (error) {
 
-    showError(
-      error.message
-    );
-  }
+		showError(
+			error.message
+		);
+	}
 }
 
 function renderUrls(urls) {
 
-  urlList.innerHTML = "";
+	urlList.innerHTML = "";
 
-  selectedUrl = null;
+	selectedUrl = null;
 
-  urls.forEach((url) => {
+	urls.forEach((url) => {
 
-    const row =
-      document.createElement("div");
+		const row =
+			document.createElement("div");
 
-    const radio =
-      document.createElement("input");
+		const radio =
+			document.createElement("input");
 
-    radio.type = "radio";
-    radio.name = "url";
+		radio.type = "radio";
+		radio.name = "url";
 
-    radio.addEventListener(
-      "change",
-      () => {
-        selectedUrl = url;
-      }
-    );
+		radio.addEventListener(
+			"change",
+			() => {
+				selectedUrl = url;
+			}
+		);
 
-    const text =
-      document.createElement("span");
+		const text =
+			document.createElement("span");
 
-    text.textContent = url;
+		text.textContent = url;
 
-    row.append(
-      radio,
-      text
-    );
+		row.append(
+			radio,
+			text
+		);
 
-    urlList.appendChild(row);
-  });
+		urlList.appendChild(row);
+	});
 
-  const btn =
-    document.createElement("button");
+	const btn =
+		document.createElement("button");
 
-  btn.id = "downloadBtn";
+	btn.id = "downloadBtn";
 
-  btn.textContent =
-    "Скачать";
+	btn.textContent =
+		"Скачать";
 
-  btn.addEventListener(
-    "click",
-    downloadContent
-  );
+	btn.addEventListener(
+		"click",
+		downloadContent
+	);
 
-  urlList.appendChild(btn);
+	urlList.appendChild(btn);
 }
 
 async function downloadContent() {
 
-  if (isDownloading)
-    return;
+	if (isDownloading)
+		return;
 
-  clearError();
+	clearError();
 
-  if (!selectedUrl) {
-    return showError(
-      "Выберите ссылку"
-    );
-  }
+	if (!selectedUrl) {
+		return showError(
+			"Выберите ссылку"
+		);
+	}
 
-  const btn =
-    document.getElementById(
-      "downloadBtn"
-    );
+	const btn =
+		document.getElementById(
+			"downloadBtn"
+		);
 
-  isDownloading = true;
+	isDownloading = true;
 
-  btn.disabled = true;
-  btn.textContent =
-    "Скачиваем...";
+	btn.disabled = true;
+	btn.textContent =
+		"Скачиваем...";
 
-  progressBar.value = 0;
-  progressText.textContent =
-    "0%";
+	progressBar.value = 0;
+	progressText.textContent =
+		"0%";
 
-  try {
+	try {
 
-    const response =
-      await fetch(
-        "/api/download",
-        {
-          method: "POST",
+		const response =
+			await fetch(
+				"/api/download",
+				{
+					method: "POST",
 
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
+					headers: {
+						"Content-Type":
+							"application/json"
+					},
 
-          body: JSON.stringify({
-            url: selectedUrl,
-            clientId
-          })
-        }
-      );
+					body: JSON.stringify({
+						url: selectedUrl,
+						clientId
+					})
+				}
+			);
 
-    const data =
-      await response.json();
+		const data =
+			await response.json();
 
-    if (!response.ok) {
-      throw new Error(
-        data.error
-      );
-    }
+		if (!response.ok) {
+			throw new Error(
+				data.error
+			);
+		}
 
-    saveContent(
-      selectedUrl,
-      data.content
-    );
+		saveContent(
+			selectedUrl,
+			data.content
+		);
 
-  } catch (error) {
+	} catch (error) {
 
-    showError(
-      error.message
-    );
+		showError(
+			error.message
+		);
 
-  } finally {
+	} finally {
 
-    isDownloading = false;
+		isDownloading = false;
 
-    btn.disabled = false;
+		btn.disabled = false;
 
-    btn.textContent =
-      "Скачать";
-  }
+		btn.textContent =
+			"Скачать";
+	}
 }
 
 function updateProgress(data) {
 
-  progressBar.value =
-    data.percent;
+	progressBar.value =
+		data.percent;
 
-  progressText.textContent =
-    `${data.percent}%`;
+	progressText.textContent =
+		`${data.percent}%`;
 }
 
 function getDownloads() {
 
-  const raw =
-    localStorage.getItem(
-      STORAGE_KEY
-    );
+	const raw =
+		localStorage.getItem(
+			STORAGE_KEY
+		);
 
-  if (!raw)
-    return [];
+	if (!raw)
+		return [];
 
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+	try {
+		return JSON.parse(raw);
+	} catch {
+		return [];
+	}
 }
 
 function saveContent(
-  url,
-  content
+	url,
+	content
 ) {
 
-  const downloads =
-    getDownloads();
+	const downloads =
+		getDownloads();
 
-  const existing =
-    downloads.find(
-      item => item.url === url
-    );
+	const existing =
+		downloads.find(
+			item => item.url === url
+		);
 
-  if (existing) {
+	if (existing) {
 
-    existing.content =
-      content;
+		existing.content =
+			content;
 
-    existing.savedAt =
-      new Date()
-        .toISOString();
+		existing.savedAt =
+			new Date()
+				.toISOString();
 
-  } else {
+	} else {
 
-    downloads.push({
-      url,
-      content,
-      savedAt:
-        new Date()
-          .toISOString()
-    });
-  }
+		downloads.push({
+			url,
+			content,
+			savedAt:
+				new Date()
+					.toISOString()
+		});
+	}
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(downloads)
-  );
+	localStorage.setItem(
+		STORAGE_KEY,
+		JSON.stringify(downloads)
+	);
 
-  loadSavedContent();
+	loadSavedContent();
 }
 
 function deleteDownload(url) {
 
-  const filtered =
-    getDownloads().filter(
-      item => item.url !== url
-    );
+	const filtered =
+		getDownloads().filter(
+			item => item.url !== url
+		);
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(filtered)
-  );
+	localStorage.setItem(
+		STORAGE_KEY,
+		JSON.stringify(filtered)
+	);
 
-  loadSavedContent();
+	loadSavedContent();
 }
 
 function loadSavedContent() {
 
-  savedList.innerHTML = "";
+	savedList.innerHTML = "";
 
-  const downloads =
-    getDownloads();
+	const downloads =
+		getDownloads();
 
-  if (!downloads.length) {
+	if (!downloads.length) {
 
-    savedList.textContent =
-      "Отстутвует контента";
+		savedList.textContent =
+			"Отстутвует контента";
 
-    return;
-  }
+		return;
+	}
 
-  downloads.forEach(item => {
+	downloads.forEach(item => {
 
-    const wrapper =
-      document.createElement("div");
+		const wrapper =
+			document.createElement("div");
 
-    wrapper.className =
-      "saved-item";
+		wrapper.className =
+			"saved-item";
 
-    const openBtn =
-      document.createElement("button");
+		const openBtn =
+			document.createElement("button");
 
-    openBtn.textContent =
-      item.url;
+		openBtn.textContent =
+			item.url;
 
-    openBtn.onclick = () => {
-      viewer.textContent =
-        item.content;
-    };
+		openBtn.onclick = () => {
+			viewer.textContent =
+				item.content;
+		};
 
-    const deleteBtn =
-      document.createElement("button");
+		const deleteBtn =
+			document.createElement("button");
 
-    deleteBtn.textContent =
-      "Удалить";
+		deleteBtn.textContent =
+			"Удалить";
 
-    deleteBtn.onclick = () => {
-      deleteDownload(
-        item.url
-      );
-    };
+		deleteBtn.onclick = () => {
+			deleteDownload(
+				item.url
+			);
+		};
 
-    wrapper.append(
-      openBtn,
-      deleteBtn
-    );
+		wrapper.append(
+			openBtn,
+			deleteBtn
+		);
 
-    savedList.appendChild(
-      wrapper
-    );
-  });
+		savedList.appendChild(
+			wrapper
+		);
+	});
 }
 
+errorBox.hidden = true;
 function showError(message) {
-  errorBox.textContent =
-    message;
+	errorBox.hidden = false;
+	errorBox.textContent =
+		message;
 }
 
 function clearError() {
-  errorBox.textContent = "";
+	errorBox.textContent = "";
+	errorBox.hidden = true;
 }
 
 loadSavedContent();
